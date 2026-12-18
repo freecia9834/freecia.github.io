@@ -235,7 +235,7 @@
                 -->
                 <div class="filter-bar">
                     <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="original">Original Book</button>
+                    <button class="filter-btn" data-filter="books">Books</button>
                     <button class="filter-btn" data-filter="illustration">Illustration Work</button>
                     <button class="filter-btn" data-filter="character">Character Design</button>
                 </div>
@@ -245,29 +245,50 @@
                     <!-- 
                         ★ 작품 추가하는 법:
                         아래 블록을 복사해서 붙여넣고,
-                        - data-category : 카테고리 (original / illustration / character)
+                        - data-category : 카테고리 (books / illustration / character)
                         - portfolioModal번호 : 순서대로 번호 올리기
                         - src : 썸네일 이미지 경로
                         - alt / 제목 / 서브타이틀 : 내용 변경
                     -->
 
-                    <!-- 1. Roy - Original -->
-                    <div class="col-lg-4 col-sm-6 mb-4 portfolio-col" data-category="original">
+                    <!-- The First Voice I Heard - Books (출간작) -->
+                    <div class="col-lg-4 col-sm-6 mb-4 portfolio-col" data-category="books">
                         <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal25">
                                 <div class="thumb-wrap">
-                                    <img src="assets/img/portfolio/1.jpg" alt="Roy Thinks He's Human" />
+                                    <img src="assets/img/portfolio/first_voice_thumb.jpg" alt="The First Voice I Heard" />
                                     <div class="portfolio-hover">
                                         <div class="portfolio-hover-content">
                                             <i class="fas fa-plus"></i>
-                                            <span class="portfolio-hover-title">Roy Thinks He's Human</span>
+                                            <span class="portfolio-hover-title">The First Voice I Heard</span>
                                         </div>
                                     </div>
                                 </div>
                             </a>
                             <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Roy Thinks He's Human</div>
-                                <div class="portfolio-caption-subheading">Original Picture Book</div>
+                                <div class="portfolio-caption-heading">The First Voice I Heard</div>
+                                <div class="portfolio-caption-subheading">Published Picture Book</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Roo's Pebble Pocket - Books (출간작) -->
+                    <div class="col-lg-4 col-sm-6 mb-4 portfolio-col" data-category="books">
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal24">
+                                <div class="thumb-wrap">
+                                    <img src="assets/img/portfolio/roo_pebble_thumb.jpg" alt="Roo's Pebble Pocket" />
+                                    <div class="portfolio-hover">
+                                        <div class="portfolio-hover-content">
+                                            <i class="fas fa-plus"></i>
+                                            <span class="portfolio-hover-title">Roo's Pebble Pocket</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Roo's Pebble Pocket</div>
+                                <div class="portfolio-caption-subheading">Published Picture Book</div>
                             </div>
                         </div>
                     </div>
@@ -734,6 +755,27 @@
                         </div>
                     </div>
 
+                    <!-- Roy - Books (미출간 더미북) -->
+                    <div class="col-lg-4 col-sm-6 mb-4 portfolio-col" data-category="books">
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
+                                <div class="thumb-wrap">
+                                    <img src="assets/img/portfolio/1.jpg" alt="Roy Thinks He's Human" />
+                                    <div class="portfolio-hover">
+                                        <div class="portfolio-hover-content">
+                                            <i class="fas fa-plus"></i>
+                                            <span class="portfolio-hover-title">Roy Thinks He's Human</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Roy Thinks He's Human</div>
+                                <div class="portfolio-caption-subheading">Original Picture Book</div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div><!-- end #portfolio-grid -->
             </div>
         </section>
@@ -846,7 +888,6 @@
                                 <li><strong>Category:</strong> Picture Book / Character Design</li>
                             </ul>
                             <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close Project</button>
-                            <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal2" type="button">Next Project →</button>
                         </div>
                     </div>
                 </div>
@@ -1189,6 +1230,7 @@
                 <p class="mb-5">Empowering children to express their feelings.</p>
                 <div class="d-flex justify-content-center gap-3">
                     <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button"><i class="fas fa-times me-1"></i>Close Project</button>
+                    <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal2" type="button">Next Project<i class="fas fa-arrow-right ms-1"></i></button>
                 </div>
             </div></div>
         </div></div></div></div>
@@ -1216,6 +1258,7 @@
                                 <li><strong>Category:</strong> Character Design / IP Branding</li>
                             </ul>
                             <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close Project</button>
+                    <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal1" type="button">Next Project<i class="fas fa-arrow-right ms-1"></i></button>
                         </div>
                     </div>
                 </div>
@@ -1298,7 +1341,7 @@
             <div class="row justify-content-center mt-5"><div class="col-lg-8">
                 <div class="d-flex justify-content-center gap-3">
                     <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button"><i class="fas fa-times me-1"></i>Close Project</button>
-                    <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal19" type="button">Next Project<i class="fas fa-arrow-right ms-1"></i></button>
+                    <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal23" type="button">Next Project<i class="fas fa-arrow-right ms-1"></i></button>
                 </div>
             </div></div>
         </div></div></div></div>
@@ -1320,12 +1363,95 @@
             <div class="row justify-content-center mt-5"><div class="col-lg-8">
                 <div class="d-flex justify-content-center gap-3">
                     <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button"><i class="fas fa-times me-1"></i>Close Project</button>
-                    <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal22" type="button">Next Project<i class="fas fa-arrow-right ms-1"></i></button>
+                    <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal19" type="button">Next Project<i class="fas fa-arrow-right ms-1"></i></button>
                 </div>
             </div></div>
         </div></div></div></div>
     </div></div>
 </div>
+<div class="portfolio-modal modal fade" id="portfolioModal24" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-11">
+                        <div class="modal-body">
+                            <h2 class="text-uppercase">Roo's Pebble Pocket</h2>
+                            <p class="item-intro text-muted">Published Picture Book</p>
+                            <img class="img-fluid d-block mx-auto mb-5" src="assets/img/portfolio/roo_pebble_main_desc.jpg" alt="Roo's Pebble Pocket - Project Overview" />
+                            <div class="text-start mb-5" style="line-height:1.8;">
+                                <h4 class="mb-3" style="font-weight:700;">Synopsis</h4>
+                                <p class="text-muted">Roo wants to join friends but struggles to express hurt feelings, dropping a heavy pebble into the belly pocket with each wound. When friends notice and share the weight, the pocket grows lighter as they paint stars, a sun, a crescent moon, and flowers on the pebbles&mdash;turning loneliness into a shared garden of stories.</p>
+                                <hr class="my-5">
+                                <h4 class="mb-3" style="font-weight:700; color:#333;">Artistic Direction</h4>
+                                <p class="text-muted">Rendered in bright, airy watercolor textures, the visual direction tracks the weight of each added pebble through Roo's shifting expressions and posture. Alongside Roo, the friends' gazes, gestures, and spatial distance evolve across each spread&mdash;moving from quiet separation to warm, shared empathy.</p>
+                            </div>
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_character.jpg" alt="Roo's Pebble Pocket - Character Design" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_1.jpg" alt="Roo's Pebble Pocket 1" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_2.jpg" alt="Roo's Pebble Pocket 2" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_3.jpg" alt="Roo's Pebble Pocket 3" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_4.jpg" alt="Roo's Pebble Pocket 4" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_5.jpg" alt="Roo's Pebble Pocket 5" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_6.jpg" alt="Roo's Pebble Pocket 6" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_7.jpg" alt="Roo's Pebble Pocket 7" />
+                            <ul class="list-inline">
+                                <li><strong>Role:</strong> Illustrator (Freecia)</li>
+                                <li><strong>Author:</strong> Seonghyo Kim</li>
+                                <li><strong>Publisher:</strong> Byeolnan Gorae, Korea (December 2026)</li>
+                                <li><strong>Links:</strong> <a href="https://www.yes24.com/product/goods/202906399" target="_blank" rel="noopener">Yes24</a> &middot; <a href="https://koonja.co.kr/products/sub_main.html?cd=CD0008" target="_blank" rel="noopener">Publisher</a></li>
+                            </ul>
+                            <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close Project</button>
+                            <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal22" type="button">Next Project &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="portfolio-modal modal fade" id="portfolioModal25" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-11">
+                        <div class="modal-body">
+                            <h2 class="text-uppercase">The First Voice I Heard</h2>
+                            <p class="item-intro text-muted">Published Picture Book</p>
+                            <img class="img-fluid d-block mx-auto mb-5" src="assets/img/portfolio/first_voice_main_desc.jpg" alt="The First Voice I Heard - Project Overview" />
+                            <div class="text-start mb-5" style="line-height:1.8;">
+                                <h4 class="mb-3" style="font-weight:700;">Synopsis</h4>
+                                <p class="text-muted">Told from baby Tori's perspective inside the womb, the story follows a child wondering where they came from&mdash;listening to their own heartbeat, marveling at the cord, and sensing love through the call of "Tori-ya" (a loving call) before taking their first breath in the world.</p>
+                                <hr class="my-5">
+                                <h4 class="mb-3" style="font-weight:700; color:#333;">Artistic Direction</h4>
+                                <p class="text-muted">Rendered with warm watercolor and colored pencil textures, the visual direction centers on three voice motifs&mdash;golden ribbons, light particles, and ripples&mdash;set within a gentle palette of gold, soft gold, peach, blush pink, lavender, and cream that expands from faint threads to a full embrace.</p>
+                            </div>
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/first_voice_1.jpg" alt="The First Voice I Heard 1" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/first_voice_2.jpg" alt="The First Voice I Heard 2" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/first_voice_3.jpg" alt="The First Voice I Heard 3" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/first_voice_4.jpg" alt="The First Voice I Heard 4" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/first_voice_5.jpg" alt="The First Voice I Heard 5" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/first_voice_6.jpg" alt="The First Voice I Heard 6" />
+                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/first_voice_7.jpg" alt="The First Voice I Heard 7" />
+                            <ul class="list-inline">
+                                <li><strong>Role:</strong> Illustrator (Freecia)</li>
+                                <li><strong>Author:</strong> Jihye Lee</li>
+                                <li><strong>Publisher:</strong> Byeolnan Gorae, Korea (December 2026)</li>
+                                <li><strong>Links:</strong> <a href="https://www.yes24.com/product/goods/202799671" target="_blank" rel="noopener">Yes24</a> &middot; <a href="https://koonja.co.kr/products/sub_main.html?cd=CD0008" target="_blank" rel="noopener">Publisher</a></li>
+                            </ul>
+                            <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close Project</button>
+                            <button class="btn btn-primary btn-xl text-uppercase next-modal" data-next="#portfolioModal24" type="button">Next Project &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
         <!-- Bootstrap core JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>
