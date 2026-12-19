@@ -1395,7 +1395,6 @@
                             <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_5.jpg" alt="Roo's Pebble Pocket 5" />
                             <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_6.jpg" alt="Roo's Pebble Pocket 6" />
                             <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_7.jpg" alt="Roo's Pebble Pocket 7" />
-                            <img class="img-fluid v-img d-block mx-auto mb-4" src="assets/img/portfolio/roo_pebble_8.jpg" alt="Roo's Pebble Pocket 8" />
                             <ul class="list-inline">
                                 <li><strong>Role:</strong> Illustrator (Freecia)</li>
                                 <li><strong>Author:</strong> Seonghyo Kim</li>
@@ -1479,31 +1478,66 @@
             });
 
             // =============================================
-            // Works 네비 클릭 시 필터 All로 초기화
+            // 공통: 필터를 All로 되돌리기
             // =============================================
-            document.querySelector('a[href="#portfolio"]').addEventListener('click', function() {
+            function resetFilterToAll() {
                 document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                 document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
-                document.querySelectorAll('.portfolio-col').forEach(col => {
-                    col.classList.remove('hidden');
-                });
+                document.querySelectorAll('.portfolio-col').forEach(col => col.classList.remove('hidden'));
+            }
+
+            // Works 네비 클릭 시 필터 All로 초기화
+            document.querySelector('a[href="#portfolio"]').addEventListener('click', resetFilterToAll);
+
+            // =============================================
+            // 왼쪽 위 ARTFREECIA 로고 클릭 → 전체(All) 보기 + 맨 위로
+            // =============================================
+            document.querySelector('#mainNav .navbar-brand').addEventListener('click', function (e) {
+                e.preventDefault();
+                resetFilterToAll();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
             });
 
             // =============================================
-            // 다음 모달로 넘어가는 기능 (원본 유지)
+            // Next Project: 지금 화면에 보이는(필터된) 카드 순서대로 이동
             // =============================================
+            function getVisibleModalOrder() {
+                return Array.from(document.querySelectorAll('.portfolio-col:not(.hidden) a.portfolio-link'))
+                    .map(a => a.getAttribute('href'));
+            }
+
+            // 다음 모달 id 반환 / 보이는 카드 중 마지막이면 null / 목록에 없으면 fallback
+            function getNextModalId(currentId, fallback) {
+                const order = getVisibleModalOrder();
+                const i = order.indexOf('#' + currentId);
+                if (i === -1) return fallback;
+                return i < order.length - 1 ? order[i + 1] : null;
+            }
+
+            // 모달이 열릴 때: 다음 작품이 없으면 Next 버튼 숨김
+            document.querySelectorAll('.portfolio-modal').forEach(modalEl => {
+                modalEl.addEventListener('show.bs.modal', function () {
+                    const btn = this.querySelector('.next-modal');
+                    if (!btn) return;
+                    btn.style.display = getNextModalId(this.id, btn.getAttribute('data-next')) ? '' : 'none';
+                });
+            });
+
             document.querySelectorAll('.next-modal').forEach(button => {
-                button.addEventListener('click', function() {
-                    const nextModalId = this.getAttribute('data-next');
+                button.addEventListener('click', function () {
                     const currentModalElement = this.closest('.modal');
+                    const nextModalId = getNextModalId(currentModalElement.id, this.getAttribute('data-next'));
+                    if (!nextModalId) return;
                     const currentModal = bootstrap.Modal.getInstance(currentModalElement);
                     if (currentModal) {
                         currentModal.hide();
                         setTimeout(() => {
                             const nextModalElement = document.querySelector(nextModalId);
                             if (nextModalElement) {
-                                const nextModal = new bootstrap.Modal(nextModalElement);
-                                nextModal.show();
+                                bootstrap.Modal.getOrCreateInstance(nextModalElement).show();
                             }
                         }, 400);
                     }
